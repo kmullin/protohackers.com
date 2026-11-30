@@ -110,7 +110,10 @@ func (s *Server) HandleUDP(conn net.PacketConn) {
 			// If the LENGTH value is larger than the total amount of payload you've sent: the peer is misbehaving, close the session.
 			// If the LENGTH value is smaller than the total amount of payload you've sent: retransmit all payload data after the first LENGTH bytes.
 			// If the LENGTH value is equal to the total amount of payload you've sent: don't send any reply.
-
+			switch lastPos := ss.tracker.LastPos(ss.ID); lastPos {
+			case 1:
+			default:
+			}
 		case *message.Close:
 			ss := s.sc.Get(m.SessionID)
 			if ss != nil {
