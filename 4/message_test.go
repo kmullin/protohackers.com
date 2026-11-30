@@ -29,7 +29,7 @@ func TestMsg(t *testing.T) {
 
 			m := NewMessage(tc.Message)
 			if m.Key != tc.Key || m.Value != tc.Value {
-				t.Errorf("unexpected msg: %q, key: %q, value: %q", m, tc.Key, tc.Value)
+				t.Errorf("unexpected msg: %v, key: %q, value: %q", m, tc.Key, tc.Value)
 			}
 		})
 	}
